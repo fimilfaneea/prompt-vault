@@ -1,0 +1,19 @@
+node_modules
+dist
+dev-dist
+.env
+.env.local
+.env.*.local
+# Project-specific Firebase target (contains your project id). Use
+# .firebaserc.example as a template.
+.firebaserc
+*.log
+*-debug.log
+.firebase
+firestore-debug.log
+firebase-debug.log
+ui-debug.log
+.DS_Store
+
+# TypeScript build info
+tsconfig.tsbuildinfo
