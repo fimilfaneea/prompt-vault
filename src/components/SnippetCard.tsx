@@ -38,7 +38,7 @@ export function SnippetCard({
       tabIndex={0}
       onClick={handleCopy}
       onKeyDown={handleKey}
-      data-snippet-id={snippet.id}
+      data-id={snippet.id}
     >
       <button
         class="icon-btn edit-btn"
