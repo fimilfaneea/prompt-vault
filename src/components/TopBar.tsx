@@ -7,10 +7,8 @@ import { downloadExport, pickJsonFile } from '../lib/fileio';
 import { showToast } from '../ui';
 
 export function TopBar({
-  onNew,
   onImport,
 }: {
-  onNew: () => void;
   onImport: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -89,11 +87,6 @@ export function TopBar({
             </button>
           )}
         </div>
-
-        <button class="btn-primary new-btn" onClick={onNew}>
-          <span class="new-plus">+</span>
-          <span class="new-label">New</span>
-        </button>
 
         <div class="menu-wrap" ref={menuWrapRef}>
           <button

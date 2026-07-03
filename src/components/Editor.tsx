@@ -21,6 +21,7 @@ export function Editor({
 }) {
   const isNew = snippet === null;
 
+  const [title, setTitle] = useState(snippet?.title ?? '');
   const [body, setBody] = useState(snippet?.body ?? '');
   const [isMarkdown, setIsMarkdown] = useState(snippet?.isMarkdown ?? false);
   const [categoryId, setCategoryId] = useState(
@@ -47,7 +48,8 @@ export function Editor({
       const input = {
         categoryId,
         sectionId: null,
-        title: null,
+        // Optional heading — empty means no heading (defaults to none).
+        title: title.trim() ? title.trim() : null,
         body,
         isMarkdown,
       };
@@ -82,6 +84,16 @@ export function Editor({
   return (
     <Modal onClose={onClose} title={isNew ? 'New item' : 'Edit item'}>
       <form class="editor-form" onSubmit={save}>
+        <label class="field">
+          <span>Heading (optional)</span>
+          <input
+            type="text"
+            value={title}
+            onInput={(e) => setTitle((e.target as HTMLInputElement).value)}
+            placeholder="Short label — leave blank for none"
+          />
+        </label>
+
         <label class="field">
           <span>Content</span>
           <textarea

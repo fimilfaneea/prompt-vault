@@ -5,8 +5,10 @@ import { SnippetCard } from './SnippetCard';
 
 export function SnippetList({
   onEdit,
+  onNew,
 }: {
   onEdit: (s: Snippet) => void;
+  onNew: () => void;
 }) {
   const catId = currentCategoryId.value;
 
@@ -26,22 +28,24 @@ export function SnippetList({
 
   const items = snippets.value.filter((s) => s.categoryId === catId);
 
-  if (items.length === 0) {
-    return (
-      <div class="empty-state">
-        <p>Nothing here yet.</p>
-        <p class="muted">Use “+ New” to add an item, or import a batch.</p>
-      </div>
-    );
-  }
-
   return (
     <div class="snippet-list">
-      <div class="snippet-group" ref={ref as any}>
-        {items.map((s) => (
-          <SnippetCard key={s.id} snippet={s} onEdit={onEdit} />
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <div class="empty-state">
+          <p>Nothing here yet.</p>
+          <p class="muted">Add an item below, or import a batch.</p>
+        </div>
+      ) : (
+        <div class="snippet-group" ref={ref as any}>
+          {items.map((s) => (
+            <SnippetCard key={s.id} snippet={s} onEdit={onEdit} />
+          ))}
+        </div>
+      )}
+
+      <button class="btn-primary add-item" onClick={onNew}>
+        <span class="new-plus">+</span> Add item
+      </button>
     </div>
   );
 }

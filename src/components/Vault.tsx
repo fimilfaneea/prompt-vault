@@ -27,7 +27,7 @@ export function Vault() {
 
   return (
     <div class="vault">
-      <TopBar onNew={openNew} onImport={() => setImporting(true)} />
+      <TopBar onImport={() => setImporting(true)} />
       {!searching && <CategoryTabs />}
 
       <main class="content">
@@ -38,7 +38,7 @@ export function Vault() {
         ) : searching ? (
           <SearchResults onEdit={openEdit} />
         ) : (
-          <SnippetList onEdit={openEdit} />
+          <SnippetList onEdit={openEdit} onNew={openNew} />
         )}
       </main>
 

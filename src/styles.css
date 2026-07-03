@@ -373,6 +373,10 @@ textarea:focus {
   font-weight: 600;
   white-space: nowrap;
   color: var(--text);
+  /* Keep long category names from blowing out the tab bar. */
+  max-width: min(52vw, 220px);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tab-edit {
   min-width: 34px;
@@ -550,6 +554,21 @@ textarea:focus {
 .add-section {
   align-self: flex-start;
   margin-top: 12px;
+}
+
+/* "Add item" button below the list. */
+.add-item {
+  align-self: stretch;
+  margin-top: 8px;
+}
+.add-item .new-plus {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+@media (min-width: 640px) {
+  .add-item {
+    align-self: flex-start;
+  }
 }
 
 /* ---------- markdown rendering ---------- */
