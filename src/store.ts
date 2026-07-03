@@ -52,16 +52,15 @@ const col = (uid: string, name: string) =>
 // ---------------------------------------------------------------------------
 
 let unsubs: Unsubscribe[] = [];
-const pending = { categories: false, sections: false, snippets: false };
-const loaded = { categories: false, sections: false, snippets: false };
+const pending = { categories: false, snippets: false };
+const loaded = { categories: false, snippets: false };
 
 function updatePending() {
-  syncPending.value =
-    pending.categories || pending.sections || pending.snippets;
+  syncPending.value = pending.categories || pending.snippets;
 }
 
 function updateLoaded() {
-  if (loaded.categories && loaded.sections && loaded.snippets) {
+  if (loaded.categories && loaded.snippets) {
     dataLoaded.value = true;
   }
 }
@@ -69,7 +68,7 @@ function updateLoaded() {
 export function subscribe(uid: string) {
   unsubscribe();
   dataLoaded.value = false;
-  loaded.categories = loaded.sections = loaded.snippets = false;
+  loaded.categories = loaded.snippets = false;
 
   unsubs.push(
     onSnapshot(
@@ -84,22 +83,6 @@ export function subscribe(uid: string) {
         loaded.categories = true;
         updateLoaded();
         ensureCurrentCategory();
-      },
-    ),
-  );
-
-  unsubs.push(
-    onSnapshot(
-      col(uid, 'sections'),
-      { includeMetadataChanges: true },
-      (snap) => {
-        sections.value = snap.docs
-          .map((d) => ({ id: d.id, ...(d.data() as Omit<Section, 'id'>) }))
-          .sort(byPosition);
-        pending.sections = snap.metadata.hasPendingWrites;
-        updatePending();
-        loaded.sections = true;
-        updateLoaded();
       },
     ),
   );

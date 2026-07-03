@@ -14,7 +14,8 @@ export function SnippetList({
 
   const ref = useSortable((ids) => reorder('snippets', ids), {
     direction: 'vertical',
-    filter: '.edit-btn',
+    handle: '.drag-handle',
+    delay: 0,
   });
 
   if (!catId) {

@@ -8,7 +8,7 @@ import {
 import {
   initializeFirestore,
   persistentLocalCache,
-  persistentSingleTabManager,
+  persistentMultipleTabManager,
   connectFirestoreEmulator,
 } from 'firebase/firestore';
 
@@ -31,7 +31,10 @@ export const app = initializeApp(firebaseConfig);
 // offline writes + automatic sync. No custom sync engine needed.
 export const db = initializeFirestore(app, {
   localCache: persistentLocalCache({
-    tabManager: persistentSingleTabManager(undefined),
+    // Multi-tab manager: the on-device cache keeps working even if more than
+    // one tab / PWA window is open (single-tab would disable it in extras and
+    // force network reads).
+    tabManager: persistentMultipleTabManager(),
   }),
 });
 

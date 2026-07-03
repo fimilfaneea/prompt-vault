@@ -168,7 +168,11 @@ export function Editor({
           <button type="button" class="btn-ghost" onClick={onClose}>
             Cancel
           </button>
-          <button type="submit" class="btn-primary" disabled={busy}>
+          <button
+            type="submit"
+            class="btn-primary"
+            disabled={busy || !body.trim()}
+          >
             {busy ? 'Saving…' : 'Save'}
           </button>
         </div>

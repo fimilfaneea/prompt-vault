@@ -7,6 +7,9 @@ export default defineConfig({
     preact(),
     VitePWA({
       registerType: 'autoUpdate',
+      // We register the service worker manually in main.tsx so we can add
+      // periodic + on-focus update checks (see registerSW there).
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
         name: 'Prompt Vault',

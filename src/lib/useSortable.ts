@@ -16,6 +16,9 @@ export function useSortable(
     disabled?: boolean;
     /** CSS selector for child controls that must never initiate a drag. */
     filter?: string;
+    /** Touch press-delay in ms before a drag starts (default 180). Use 0 when
+     *  drag is handle-initiated and can't be confused with a tap/scroll. */
+    delay?: number;
   } = {},
 ) {
   const ref = useRef<HTMLElement | null>(null);
@@ -40,7 +43,8 @@ export function useSortable(
       // Press-delay on touch only: a quick tap copies/selects, a short
       // press-and-move reorders. (A mouse `delay` would swallow desktop
       // clicks, so it stays off — a plain click can't be mistaken for a drag.)
-      delay: 180,
+      // Handle-initiated lists pass delay: 0 for immediate dragging.
+      delay: options.delay ?? 180,
       delayOnTouchOnly: true,
       touchStartThreshold: 6,
       ghostClass: 'drag-ghost',
@@ -60,6 +64,7 @@ export function useSortable(
     options.group,
     options.disabled,
     options.filter,
+    options.delay,
   ]);
 
   return ref;

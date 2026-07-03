@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState, useRef } from 'preact/hooks';
 import type { Snippet } from '../types';
 import { copyText } from '../lib/clipboard';
 import { showToast } from '../ui';
@@ -12,8 +12,9 @@ export function SnippetCard({
   onEdit: (s: Snippet) => void;
 }) {
   const [copied, setCopied] = useState(false);
+  const lastClickAt = useRef(0);
 
-  async function handleCopy() {
+  async function doCopy() {
     const ok = await copyText(snippet.body);
     if (ok) {
       setCopied(true);
@@ -24,10 +25,22 @@ export function SnippetCard({
     }
   }
 
+  function handleClick() {
+    // Suppress the second click of a double-click so a double-click doesn't
+    // copy twice — the dblclick handler opens the editor instead.
+    const now = Date.now();
+    if (now - lastClickAt.current < 300) {
+      lastClickAt.current = now;
+      return;
+    }
+    lastClickAt.current = now;
+    doCopy();
+  }
+
   function handleKey(e: KeyboardEvent) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      handleCopy();
+      doCopy();
     }
   }
 
@@ -36,10 +49,20 @@ export function SnippetCard({
       class={`snippet-card ${copied ? 'copied' : ''}`}
       role="button"
       tabIndex={0}
-      onClick={handleCopy}
+      onClick={handleClick}
+      onDblClick={() => onEdit(snippet)}
       onKeyDown={handleKey}
       data-id={snippet.id}
     >
+      <span
+        class="drag-handle"
+        aria-label="Drag to reorder"
+        title="Drag to reorder"
+        onClick={(e) => e.stopPropagation()}
+      >
+        ⠿
+      </span>
+
       <button
         class="icon-btn edit-btn"
         title="Edit"

@@ -469,10 +469,38 @@ textarea:focus {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px 14px;
+  /* Extra left padding is the grip gutter for the drag handle. */
+  padding: 12px 14px 12px 36px;
   cursor: pointer;
   transition: border-color 0.12s, background 0.12s, transform 0.06s;
   overflow: hidden;
+  /* Allow tap-to-copy and double-tap-to-edit without the browser's
+     double-tap-to-zoom delay/gesture. */
+  touch-action: manipulation;
+}
+
+/* Left-edge grip: the only place a drag starts, so tap/double-click on the
+   rest of the card stay unambiguous (copy / edit). */
+.drag-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  color: var(--muted);
+  font-size: 1.15rem;
+  user-select: none;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+.snippet-card:hover .drag-handle {
+  color: var(--text-dim);
 }
 .snippet-card:hover {
   border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
